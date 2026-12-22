@@ -1,0 +1,1334 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --jsc-navy: #1e2a6b;
+  --jsc-amber: #f7bc52;
+  --jsc-amber-hover: #eea933;
+  --header-h: 6.25rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 8.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --header-h: 9.5rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Responsive Navigation: native popover on narrow viewports, inline bar on desktop */
+.jsc-menu-button {
+  anchor-name: --jsc-menu-button;
+}
+
+.jsc-nav-list[popover] {
+  position: fixed;
+  inset: auto;
+  inset-block-start: calc(var(--header-h, 6.25rem) - 0.25rem);
+  inset-block-start: anchor(--jsc-menu-button bottom);
+  inset-inline-start: 1rem;
+  inline-size: min(82dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  max-block-size: calc(100dvh - 7rem);
+  margin-block-start: 0.5rem;
+  padding: 0.75rem;
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  translate: 0 -0.35rem;
+  transition: opacity 180ms ease, translate 180ms ease, display 180ms ease, overlay 180ms ease;
+  transition-behavior: allow-discrete;
+}
+
+.jsc-nav-list[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .jsc-nav-list[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    translate: 0 -0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsc-nav-list[popover] {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .jsc-nav-list[popover] {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+
+  .jsc-nav-list[popover]::backdrop {
+    display: none;
+  }
+
+  .jsc-dropdown-list:not(:is(:popover-open, .\:popover-open)) {
+    display: none;
+  }
+
+  .jsc-services-trigger {
+    anchor-name: --jsc-services-trigger;
+  }
+
+  .jsc-dropdown-list[popover] {
+    position: fixed;
+    position-anchor: --jsc-services-trigger;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline;
+    inset: auto;
+    height: auto;
+    inline-size: max-content;
+    min-inline-size: 20rem;
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 10rem);
+    margin: 0;
+    margin-block-start: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid #e4e4e7;
+    background: #efefef;
+    box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.16);
+    overflow: visible;
+    opacity: 0;
+    translate: 0 -0.35rem;
+    transition: opacity 160ms ease, translate 160ms ease, display 160ms ease,
+      overlay 160ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .jsc-dropdown-list[popover]:is(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: 0.25rem;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .jsc-dropdown-list[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+
+  .jsc-dropdown-list[popover]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 0.75rem;
+  }
+
+  @supports not (position-area: block-end) {
+    .jsc-dropdown-list[popover] {
+      position: fixed;
+      margin: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsc-dropdown-list[popover] {
+    transition: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .jsc-nav-list[popover] {
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .jsc-nav-list[popover] {
+    gap: 2.25rem;
+  }
+}
+
+/* Diagonal hero split matching the reference design across mobile and desktop */
+.hero-left-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 41%, 0 88%);
+}
+
+.hero-right-clip {
+  clip-path: polygon(100% 43%, 100% 100%, 0 100%, 0 90%);
+}
+
+@media (min-width: 768px) {
+  .hero-left-clip {
+    clip-path: polygon(0 0, 95.8% 0, 32.5% 100%, 0 100%);
+  }
+
+  .hero-right-clip {
+    clip-path: polygon(97.5% 0, 100% 0, 100% 100%, 34.2% 100%);
+  }
+}
+
+/* Hero loading animations: images glide from left & right, text staggers in */
+@keyframes hero-slide-from-left {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-72px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-slide-from-right {
+  from {
+    opacity: 0.25;
+    transform: translate3d(72px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-text-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter-left {
+  animation: hero-slide-from-left 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-right {
+  animation: hero-slide-from-right 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-text-line-1 {
+  animation: hero-text-reveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.hero-text-line-2 {
+  animation: hero-text-reveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+.hero-text-body {
+  animation: hero-text-reveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter-left,
+  .hero-enter-right,
+  .hero-text-line-1,
+  .hero-text-line-2,
+  .hero-text-body {
+    animation: none;
+    will-change: auto;
+  }
+
+  .about-extend-banner {
+    pointer-events: auto;
+  }
+}
+
+/* Sticky scroll stage: Hero parts to both sides while About Us enters in-place */
+.stage-track {
+  position: relative;
+}
+
+.stage-sticky {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-track {
+    height: 220dvh;
+  }
+
+  .stage-sticky {
+    position: sticky;
+    top: var(--header-h, 8.5rem);
+    height: calc(100dvh - var(--header-h, 8.5rem));
+    overflow: hidden;
+  }
+
+  .stage-layer-hero,
+  .stage-layer-about {
+    position: absolute;
+    inset: 0;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .stage-track {
+      view-timeline: --stage-tl block;
+      view-timeline-inset: var(--header-h, 8.5rem) 0px;
+    }
+
+    @keyframes stage-hero-left-out {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-105%, 0, 0);
+      }
+    }
+
+    @keyframes stage-hero-right-out {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(105%, 0, 0);
+      }
+    }
+
+    @keyframes stage-hero-text-out {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-2.5vw, -3.5dvh, 0);
+      }
+    }
+
+    @keyframes stage-about-text-in {
+      0% {
+        opacity: 0;
+        transform: translate3d(-4vw, 0, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes stage-about-image-in {
+      0% {
+        opacity: 0;
+        transform: translate3d(4vw, 0, 0) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes stage-about-badge-in {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 4dvh, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes stage-about-layer-pointer {
+      0%,
+      45% {
+        pointer-events: none;
+      }
+      46%,
+      100% {
+        pointer-events: auto;
+      }
+    }
+
+    @keyframes extend-banner-reveal {
+      0% {
+        opacity: 0.35;
+        clip-path: inset(0% 3% 0% 42% round 1rem);
+        transform: translate3d(0, -16px, 0) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        clip-path: inset(0% 0% 0% 0% round 0px);
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes extend-copy-reveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 2.5dvh, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-scroll-left-exit {
+      animation: stage-hero-left-out auto linear both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 0% contain 52%;
+    }
+
+    .hero-scroll-right-exit {
+      animation: stage-hero-right-out auto linear both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 0% contain 52%;
+    }
+
+    .hero-scroll-text-exit {
+      animation: stage-hero-text-out auto linear both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 0% contain 40%;
+    }
+
+    .stage-layer-about {
+      animation: stage-about-layer-pointer auto linear both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .about-scroll-text {
+      animation: stage-about-text-in auto ease-out both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 30% contain 78%;
+    }
+
+    .about-scroll-image {
+      animation: stage-about-image-in auto ease-out both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 32% contain 80%;
+    }
+
+    .about-scroll-badge {
+      animation: stage-about-badge-in auto ease-out both;
+      animation-timeline: --stage-tl;
+      animation-range: contain 42% contain 85%;
+    }
+
+    .about-extend-banner {
+      animation: extend-banner-reveal auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 100%;
+    }
+
+    .about-extend-copy {
+      animation: extend-copy-reveal auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 35% entry 100%;
+    }
+
+    @keyframes services-reveal-up {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 2.5dvh, 0) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .services-scroll-heading {
+      animation: services-reveal-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .services-scroll-card-1 {
+      animation: services-reveal-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 82%;
+    }
+
+    .services-scroll-card-2 {
+      animation: services-reveal-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 6% entry 88%;
+    }
+
+    .services-scroll-card-3 {
+      animation: services-reveal-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 12% entry 94%;
+    }
+
+    .services-scroll-card-4 {
+      animation: services-reveal-up auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 18% entry 100%;
+    }
+
+    @keyframes solar-parallax {
+      0% {
+        transform: translate3d(0, -8%, 0) scale(1.16);
+      }
+      100% {
+        transform: translate3d(0, 8%, 0) scale(1.06);
+      }
+    }
+
+    .solar-banner-box {
+      view-timeline: --solar-tl block;
+    }
+
+    .solar-parallax-image {
+      animation: solar-parallax auto linear both;
+      animation-timeline: --solar-tl;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Modern masked split-line blur-to-sharp reveal for Solar headline */
+@media (prefers-reduced-motion: no-preference) {
+  .solar-line-reveal {
+    display: block;
+    transition:
+      opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .solar-reveal-ready .solar-line-reveal {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 115%, 0);
+  }
+
+  .solar-reveal-ready .solar-line-2 {
+    transition-delay: 110ms;
+  }
+
+  .solar-reveal-ready .solar-line-3 {
+    transition-delay: 220ms;
+  }
+
+  .solar-reveal-ready.is-visible .solar-line-reveal {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Staggered architectural reveal for Solar Details section */
+  .solar-details-left,
+  .solar-details-right-img,
+  .solar-details-copy {
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .solar-details-ready .solar-details-left {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0) scale(0.98);
+  }
+
+  .solar-details-ready .solar-details-right-img {
+    opacity: 0;
+    transform: translate3d(3vw, 0, 0) scale(0.98);
+    transition-delay: 90ms;
+  }
+
+  .solar-details-ready .solar-details-copy {
+    opacity: 0;
+    transform: translate3d(0, 2.5dvh, 0);
+    transition-delay: 180ms;
+  }
+
+  .solar-details-ready.is-visible .solar-details-left,
+  .solar-details-ready.is-visible .solar-details-right-img,
+  .solar-details-ready.is-visible .solar-details-copy {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Service subpage gallery & pool showcase animations */
+  .service-gallery-heading,
+  .service-gallery-item {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-gallery-ready .service-gallery-heading,
+  .service-gallery-ready .service-gallery-item {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .service-gallery-ready .service-gallery-item:nth-child(2) {
+    transition-delay: 60ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(3) {
+    transition-delay: 120ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(4) {
+    transition-delay: 180ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(5) {
+    transition-delay: 240ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(6) {
+    transition-delay: 300ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(7) {
+    transition-delay: 360ms;
+  }
+  .service-gallery-ready .service-gallery-item:nth-child(8) {
+    transition-delay: 420ms;
+  }
+
+  .service-gallery-ready.is-visible .service-gallery-heading,
+  .service-gallery-ready.is-visible .service-gallery-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Scroll-triggered reveal for Building Designing block & accordion rows */
+  .service-design-copy,
+  .service-design-banner,
+  .service-design-list {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-design-ready .service-design-copy {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0);
+  }
+
+  .service-design-ready .service-design-banner {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0) scale(0.985);
+    transition-delay: 100ms;
+  }
+
+  .service-design-ready .service-design-list {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+    transition-delay: 180ms;
+  }
+
+  .service-design-ready.is-visible .service-design-copy,
+  .service-design-ready.is-visible .service-design-banner,
+  .service-design-ready.is-visible .service-design-list {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Native details accordion animation (Modern Web Guidance) */
+  .service-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .service-accordion summary .accordion-arrow {
+    transition: transform 220ms ease-out;
+  }
+
+  /* Scroll-triggered side entrance for Swimming Pool text & bar (image stays static) */
+  .service-pool-text,
+  .service-pool-bar {
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-pool-ready .service-pool-text {
+    opacity: 0;
+    transform: translate3d(-5vw, 0, 0);
+  }
+
+  .service-pool-ready .service-pool-bar {
+    opacity: 0;
+    transform-origin: left center;
+    transform: translate3d(-3vw, 0, 0) scaleX(0.35);
+    transition-delay: 130ms;
+  }
+
+  .service-pool-ready.is-visible .service-pool-text {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .service-pool-ready.is-visible .service-pool-bar {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+
+  /* Scroll-triggered reveal for Interior Design & Arrangements block */
+  .service-interior-img,
+  .service-interior-copy,
+  .service-interior-wide {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-interior-ready .service-interior-img {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0);
+  }
+
+  .service-interior-ready .service-interior-copy {
+    opacity: 0;
+    transform: translate3d(3vw, 0, 0);
+    transition-delay: 80ms;
+  }
+
+  .service-interior-ready .service-interior-wide {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+    transition-delay: 140ms;
+  }
+
+  .service-interior-ready.is-visible .service-interior-img,
+  .service-interior-ready.is-visible .service-interior-copy,
+  .service-interior-ready.is-visible .service-interior-wide {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Scroll-triggered reveal for Road Works Land Surveying section */
+  .road-surveying-copy,
+  .road-surveying-img {
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .road-surveying-ready .road-surveying-copy {
+    opacity: 0;
+    transform: translate3d(-4vw, 0, 0);
+  }
+
+  .road-surveying-ready .road-surveying-img {
+    opacity: 0;
+    transform: translate3d(4vw, 2dvh, 0) scale(0.95);
+    transition-delay: 110ms;
+  }
+
+  .road-surveying-ready.is-visible .road-surveying-copy,
+  .road-surveying-ready.is-visible .road-surveying-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Solar page entrance animation */
+  .solar-page-heading,
+  .solar-page-bar,
+  .solar-page-card {
+    transition:
+      opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .solar-page-ready .solar-page-heading {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0);
+  }
+
+  .solar-page-ready .solar-page-bar {
+    opacity: 0;
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    transition-delay: 110ms;
+  }
+
+  .solar-page-ready .solar-page-card {
+    opacity: 0;
+    transform: translate3d(0, 2.5dvh, 0);
+    transition-delay: 160ms;
+  }
+
+  .solar-page-ready.is-visible .solar-page-heading,
+  .solar-page-ready.is-visible .solar-page-bar,
+  .solar-page-ready.is-visible .solar-page-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+
+  /* Scroll-triggered reveal for Solar Key Services accordion section */
+  .solar-services-heading,
+  .solar-services-item {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .solar-services-ready .solar-services-heading,
+  .solar-services-ready .solar-services-item {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .solar-services-ready .solar-services-item:nth-child(1) {
+    transition-delay: 40ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(2) {
+    transition-delay: 90ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(3) {
+    transition-delay: 140ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(4) {
+    transition-delay: 190ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(5) {
+    transition-delay: 240ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(6) {
+    transition-delay: 290ms;
+  }
+  .solar-services-ready .solar-services-item:nth-child(7) {
+    transition-delay: 340ms;
+  }
+
+  .solar-services-ready.is-visible .solar-services-heading,
+  .solar-services-ready.is-visible .solar-services-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Our Projects page staggered reveal */
+  .projects-page-heading,
+  .projects-page-block {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .projects-page-ready .projects-page-heading,
+  .projects-page-ready .projects-page-block {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .projects-page-ready .projects-page-block-1 {
+    transition-delay: 80ms;
+  }
+
+  .projects-page-ready .projects-page-block-2 {
+    transition-delay: 180ms;
+  }
+
+  .projects-page-ready.is-visible .projects-page-heading,
+  .projects-page-ready.is-visible .projects-page-block {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Our Projects: Building Our Own Projects scroll reveal */
+  .projects-own-heading,
+  .projects-own-left-img,
+  .projects-own-right-img,
+  .projects-own-copy,
+  .projects-own-icons,
+  .projects-own-cta {
+    transition:
+      opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .projects-own-ready .projects-own-heading {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .projects-own-ready .projects-own-left-img {
+    opacity: 0;
+    transform: translate3d(-2.5vw, 1.5dvh, 0);
+    transition-delay: 80ms;
+  }
+
+  .projects-own-ready .projects-own-right-img {
+    opacity: 0;
+    transform: translate3d(2.5vw, 0, 0);
+    transition-delay: 140ms;
+  }
+
+  .projects-own-ready .projects-own-copy {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+    transition-delay: 180ms;
+  }
+
+  .projects-own-ready .projects-own-icons {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+    transition-delay: 240ms;
+  }
+
+  .projects-own-ready .projects-own-cta {
+    opacity: 0;
+    transform: translate3d(0, 1.5dvh, 0);
+    transition-delay: 300ms;
+  }
+
+  .projects-own-ready.is-visible .projects-own-heading,
+  .projects-own-ready.is-visible .projects-own-left-img,
+  .projects-own-ready.is-visible .projects-own-right-img,
+  .projects-own-ready.is-visible .projects-own-copy,
+  .projects-own-ready.is-visible .projects-own-icons,
+  .projects-own-ready.is-visible .projects-own-cta {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Solar Projects (Thirappane & project galleries) scroll/entrance reveal */
+  .solar-project-header,
+  .solar-project-tile {
+    transition:
+      opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .solar-project-ready .solar-project-header,
+  .solar-project-ready .solar-project-tile {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .solar-project-ready .solar-project-tile-1 {
+    transition-delay: 90ms;
+  }
+
+  .solar-project-ready .solar-project-tile-2 {
+    transition-delay: 170ms;
+  }
+
+  .solar-project-ready .solar-project-tile-3 {
+    transition-delay: 250ms;
+  }
+
+  .solar-project-ready .solar-project-tile-4 {
+    transition-delay: 330ms;
+  }
+
+  .solar-project-ready .solar-project-tile-5 {
+    transition-delay: 410ms;
+  }
+
+  .solar-project-ready .solar-project-tile-6 {
+    transition-delay: 490ms;
+  }
+
+  .solar-project-ready.is-visible .solar-project-header,
+  .solar-project-ready.is-visible .solar-project-tile {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Scroll-triggered reveal for Contact section */
+  .contact-reveal-heading,
+  .contact-reveal-form {
+    transition:
+      opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-reveal-ready .contact-reveal-heading {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+  }
+
+  .contact-reveal-ready .contact-reveal-form {
+    opacity: 0;
+    transform: translate3d(0, 2.5dvh, 0);
+    transition-delay: 110ms;
+  }
+
+  .contact-reveal-ready.is-visible .contact-reveal-heading,
+  .contact-reveal-ready.is-visible .contact-reveal-form {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Scroll-triggered reveal for Paving Warehouse & Car Parking block */
+  .paving-warehouse-heading,
+  .paving-warehouse-copy,
+  .paving-warehouse-card {
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .paving-warehouse-ready .paving-warehouse-heading {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0);
+  }
+
+  .paving-warehouse-ready .paving-warehouse-copy {
+    opacity: 0;
+    transform: translate3d(0, 2dvh, 0);
+    transition-delay: 90ms;
+  }
+
+  .paving-warehouse-ready .paving-warehouse-card {
+    opacity: 0;
+    transform: translate3d(0, 2.5dvh, 0) scale(0.96);
+  }
+
+  .paving-warehouse-ready .paving-warehouse-card-1 {
+    transition-delay: 140ms;
+  }
+
+  .paving-warehouse-ready .paving-warehouse-card-2 {
+    transition-delay: 210ms;
+  }
+
+  .paving-warehouse-ready .paving-warehouse-card-3 {
+    transition-delay: 280ms;
+  }
+
+  .paving-warehouse-ready .paving-warehouse-card-4 {
+    transition-delay: 350ms;
+  }
+
+  .paving-warehouse-ready.is-visible .paving-warehouse-heading,
+  .paving-warehouse-ready.is-visible .paving-warehouse-copy,
+  .paving-warehouse-ready.is-visible .paving-warehouse-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Scroll-triggered zigzag reveal for Garden & Outdoor Paving collage */
+  .paving-garden-heading,
+  .paving-garden-panel {
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .paving-garden-ready .paving-garden-heading {
+    opacity: 0;
+    transform: translate3d(-3vw, 0, 0);
+  }
+
+  .paving-garden-ready .paving-garden-up {
+    opacity: 0;
+    transform: translate3d(0, 3dvh, 0);
+  }
+
+  .paving-garden-ready .paving-garden-down {
+    opacity: 0;
+    transform: translate3d(0, -3dvh, 0);
+  }
+
+  .paving-garden-ready .paving-garden-p1 {
+    transition-delay: 80ms;
+  }
+  .paving-garden-ready .paving-garden-p2 {
+    transition-delay: 160ms;
+  }
+  .paving-garden-ready .paving-garden-p3 {
+    transition-delay: 240ms;
+  }
+  .paving-garden-ready .paving-garden-p4 {
+    transition-delay: 320ms;
+  }
+
+  .paving-garden-ready.is-visible .paving-garden-heading,
+  .paving-garden-ready.is-visible .paving-garden-panel {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* JS scroll-driven fallback values for browsers without CSS view-timeline */
+.stage-track.stage-fallback .hero-scroll-left-exit {
+  transform: translate3d(calc(var(--hero-p, 0) * -105%), 0, 0);
+  opacity: calc(1 - var(--hero-p, 0));
+}
+
+.stage-track.stage-fallback .hero-scroll-right-exit {
+  transform: translate3d(calc(var(--hero-p, 0) * 105%), 0, 0);
+  opacity: calc(1 - var(--hero-p, 0));
+}
+
+.stage-track.stage-fallback .hero-scroll-text-exit {
+  transform: translate3d(
+    calc(var(--text-p, 0) * -2.5vw),
+    calc(var(--text-p, 0) * -3.5dvh),
+    0
+  );
+  opacity: calc(1 - var(--text-p, 0));
+}
+
+.stage-track.stage-fallback .stage-layer-about {
+  pointer-events: none;
+}
+
+.stage-track.stage-fallback.about-active .stage-layer-about {
+  pointer-events: auto;
+}
+
+.stage-track.stage-fallback .about-scroll-text {
+  transform: translate3d(calc((1 - var(--about-p, 0)) * -4vw), 0, 0);
+  opacity: var(--about-p, 0);
+}
+
+.stage-track.stage-fallback .about-scroll-image {
+  transform: translate3d(calc((1 - var(--about-img-p, 0)) * 4vw), 0, 0)
+    scale(calc(0.95 + var(--about-img-p, 0) * 0.05));
+  opacity: var(--about-img-p, 0);
+}
+
+.stage-track.stage-fallback .about-scroll-badge {
+  transform: translate3d(0, calc((1 - var(--badge-p, 0)) * 4dvh), 0);
+  opacity: var(--badge-p, 0);
+}
+
+/* IntersectionObserver fallback for Extend About banner */
+.extend-fallback .about-extend-banner {
+  opacity: 0.35;
+  clip-path: inset(0% 3% 0% 42% round 1rem);
+  transform: translate3d(0, -16px, 0) scale(0.96);
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.extend-fallback .about-extend-copy {
+  opacity: 0;
+  transform: translate3d(0, 2.5dvh, 0);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+.extend-fallback.is-visible .about-extend-banner {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0% round 0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.extend-fallback.is-visible .about-extend-copy {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* IntersectionObserver fallback for Services section */
+.services-fallback .services-scroll-heading,
+.services-fallback .services-scroll-card-1,
+.services-fallback .services-scroll-card-2,
+.services-fallback .services-scroll-card-3,
+.services-fallback .services-scroll-card-4 {
+  opacity: 0;
+  transform: translate3d(0, 2.5dvh, 0) scale(0.97);
+}
+
+.services-fallback .services-scroll-heading {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-fallback .services-scroll-card-1 {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+.services-fallback .services-scroll-card-2 {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.services-fallback .services-scroll-card-3 {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+}
+
+.services-fallback .services-scroll-card-4 {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+
+.services-fallback.is-visible .services-scroll-heading,
+.services-fallback.is-visible .services-scroll-card-1,
+.services-fallback.is-visible .services-scroll-card-2,
+.services-fallback.is-visible .services-scroll-card-3,
+.services-fallback.is-visible .services-scroll-card-4 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Scroll parallax fallback for Solar banner */
+.solar-parallax-fallback {
+  transform: translate3d(0, calc(var(--solar-p, 0) * 16% - 8%), 0)
+    scale(calc(1.16 - var(--solar-p, 0) * 0.1));
+}
+
+/* Footer navy background with diagonal top-right white cutout */
+@media (min-width: 1024px) {
+  .footer-navy-shape {
+    clip-path: polygon(
+      0 0,
+      36% 0,
+      calc(36% + 14.75rem) 14.75rem,
+      100% 14.75rem,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-navy-shape {
+    clip-path: polygon(
+      0 0,
+      42% 0,
+      calc(42% + 15.75rem) 15.75rem,
+      100% 15.75rem,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+@media (min-width: 1536px) {
+  .footer-navy-shape {
+    clip-path: polygon(
+      0 0,
+      44% 0,
+      calc(44% + 17.5rem) 17.5rem,
+      100% 17.5rem,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+/* Paving Garden symmetric up-and-down triangles across all viewports */
+.garden-clip-1 {
+  clip-path: polygon(0% 56%, 13.5% 3%, 35.5% 96%, 0% 96%);
+}
+.garden-clip-2 {
+  clip-path: polygon(15% 2%, 59.2% 2%, 37.2% 99%);
+}
+.garden-clip-3 {
+  clip-path: polygon(38.5% 96%, 60.5% 3%, 82.5% 96%);
+}
+.garden-clip-4 {
+  clip-path: polygon(61.9% 2%, 100% 2%, 100% 33%, 84.1% 99%);
+}
+.service-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.service-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+.service-accordion details[open] > summary .accordion-arrow {
+  transform: rotate(180deg);
+}
+
+/* Swimming pool diagonal split on House & Commercial Building Construction page */
+@media (min-width: 768px) {
+  .pool-showcase-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 48% 100%);
+  }
+}
+
+/* Visually hidden utility kept accessible for screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Deferred form validation styling (:user-invalid + fallback) */
+.contact-field-error {
+  display: none;
+}
+
+.contact-field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d93025;
+  background-color: #fce8e6;
+}
+
+.contact-field-wrap:has(.contact-field-control:is(:user-invalid, .user-invalid-fallback))
+  .contact-field-error {
+  display: flex;
+}
+
+.contact-field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: #188038;
+}
+
+/* Defer layout/paint for heavy offscreen sections & trailing galleries */
+.perf-deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 540px;
+}
